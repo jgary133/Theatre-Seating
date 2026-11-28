@@ -6,15 +6,37 @@
     <meta name="description" content="A modern web version of the Czech board game Theatre Seating.">
     <title>Theatre Seating</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer>
- </script>
+    <script src="js/script.js" defer></script>
 </head>
 <body>
-    <main>
-        <h1>Theatre Seating</h1>
-        <p>A Czech board game brought to the web.</p>
-        
-    </main>
-    
+    <div class="app-container">
+        <header class="app-header">
+            <div class="brand">
+                <h1>Theatre Seating</h1>
+                <p>A classic Czech board game</p>
+            </div>
+            <div class="game-status">
+                <span class="status-dot"></span>
+                <span>Local multiplayer</span>
+            </div>
+        </header>
+        <main class="main-content">
+            <section class="setup-screen">
+                <div class="setup-card">
+                    <h2>New game</h2>
+                    <p>Setup players and get ready to play.</p>
+                    <div class="player-count">
+                        <h3>Number of players</h3>
+                        <div class="player-count-options">
+                            <button class="selected">2</button>
+                            <button>3</button>
+                            <button>4</button>
+                        </div>
+                    </div>
+                    <button class="start-button">Start Game</button>
+                </div>
+            </section>
+        </main>
+    </div>
 </body>
 </html>

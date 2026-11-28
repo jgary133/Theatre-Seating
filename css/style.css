@@ -5,6 +5,105 @@
 }
 body {
     font-family:Arial,sans-serif;
-    background-color:#f5f5f5;
-    color:#222222;
+    background-color:#F4F6F8;
+    color:#20242B;
+}
+.app-container {
+    width:100%;
+    max-width:1440px;
+    margin: 0 auto;
+    padding:32px;
+}
+.app-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:36px;
+}
+.brand h1 {
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:-0.8px;
+}
+.brand p {
+    margin-top:6px;
+    font-size:14px;
+    color:#737B87;
+}
+.game-status {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:10px 15px;
+    background-color:#FFFFFF;
+    border:1px solid #E8ECF1;
+    border-radius:20px;
+    font-size:13px;
+    color:#59616D;
+}
+.status-dot {
+    width:8px;
+    height:8px;
+    background-color:#269B79;
+    border-radius: 50%;
+}
+.main-content {
+    width:100%;
+}
+.setup-screen {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:65vh;
+}
+.setup-card {
+    width:100%;
+    max-width:480px;
+    padding:36px;
+    background-color:#FFFFFF;
+    border: 1px solid #E8ECF1;
+    border-radius:16px;
+    box-shadow:0 4px 16px rgba(32, 36, 43, 0.04);
+    text-align:center;
+}
+.setup-card h2 {
+    font-size:24px;
+    margin-bottom:8px;
+}
+.setup-card > p {
+    color:#737B87;
+    font-size:14px;
+    margin-bottom:32px;
+}
+.player-count h3 {
+    font-size:15px;
+    margin-bottom:12px;
+}
+.player-count-options button {
+    flex:1;
+    padding:12px;
+    border:1px solid #E8ECF1;
+    border-radius:8px;
+    background-color:#FFFFFF;
+    color:#20242B;
+    font-size:15px;
+    cursor:pointer;
+}
+.start-button {
+    width:100%;
+    margin-top:28px;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    background-color:#3979DB;
+    color:#FFFFFF;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+}
+.player-count-options button.selected {
+    background-color:#3979DB;
+    border-color:#3979DB;
+    color:#FFFFFF;
+    font-weight:600;
 }
