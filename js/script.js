@@ -1,0 +1,1 @@
+console.log("Theatre Seating is ready!")
