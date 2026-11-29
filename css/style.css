@@ -79,6 +79,11 @@ body {
     font-size:15px;
     margin-bottom:12px;
 }
+.player-count-options {
+    display:flex;
+    gap:10px;
+    margin-bottom:28px;
+}
 .player-count-options button {
     flex:1;
     padding:12px;
@@ -106,4 +111,17 @@ body {
     border-color:#3979DB;
     color:#FFFFFF;
     font-weight:600;
+}
+.game-screen {
+   max-width:480px;
+   margin:0 auto;
+   padding:36px;
+   background-color:#FFFFFF;
+   border:1px solid #E8ECF1;
+   border-radius:16px;
+   box-shadow:0 4px 16px rgba(32, 36, 43, 0.04);
+   text-align:center; 
+}
+.game-screen h2 {
+    font-size:24px;
 }
