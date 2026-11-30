@@ -100,28 +100,62 @@ body {
     padding:14px;
     border:none;
     border-radius:8px;
-    background-color:#3979DB;
+    background-color:darkslategray;
     color:#FFFFFF;
     font-size:15px;
     font-weight:600;
     cursor:pointer;
 }
 .player-count-options button.selected {
-    background-color:#3979DB;
-    border-color:#3979DB;
+    background-color:darkslategray;
+    border-color:darkslategray;
     color:#FFFFFF;
     font-weight:600;
 }
 .game-screen {
-   max-width:480px;
-   margin:0 auto;
-   padding:36px;
-   background-color:#FFFFFF;
-   border:1px solid #E8ECF1;
-   border-radius:16px;
-   box-shadow:0 4px 16px rgba(32, 36, 43, 0.04);
+   width:100%;
    text-align:center; 
 }
 .game-screen h2 {
     font-size:24px;
+    margin-bottom:32px;
+}
+.theatre-card {
+    padding:24px;
+    background-color:#FFFFFF;
+    border:1px solid #E8ECF1;
+    border-radius:16px;
+    box-shadow:0 4px 16px rgba(32, 36, 43, 0.04);
+}
+.theatre-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+.theatre-header h3 {
+    font-size:17px;
+}
+.theatre-header p {
+    font-size:13px;
+    color:#737B87;
+}
+.seats-grid {
+    display:grid;
+    grid-template-columns:repeat(6, 1fr);
+    gap:8px;
+}
+.seat {
+    width:100%;
+    aspect-ratio:1;
+    border:1px solid #E8ECF1;
+    border-radius:7px;
+    background-color: #F0F2F5;
+    cursor:pointer;
+}
+.theatres-container {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:28px;
+    align-items:start;
 }
