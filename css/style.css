@@ -208,3 +208,8 @@ body {
     font-weight:600;
     cursor:pointer;
 }
+.seat.available {
+    background-color:#B8D9CC;
+    border:2px solid #269B79;
+    cursor:pointer;
+}

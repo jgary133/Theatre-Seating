@@ -1,5 +1,11 @@
 //Main game
 
+// Game state
+
+let currentPlayer = 1;
+let diceRoll = [];
+let gameStarted = false;
+
 //Player selection
 const playerCountButtons =
 document.querySelectorAll(".player-count-options button");
@@ -60,7 +66,7 @@ function createTheatre(playerNumber) {
     
     const playerTitle =
     document.createElement("h3");
-    playerTitle.textContent = `Player${playerNumber}`;
+    playerTitle.textContent = `Player ${playerNumber}`;
 
     const seatCounter =
     document.createElement("p");
@@ -86,6 +92,7 @@ function createTheatre(playerNumber) {
                 seatButton.type = "button";
                 seatButton.dataset.row = row;
                 seatButton.dataset.seat = seat;
+                seatButton.dataset.player = playerNumber;
 
                 seatButton.setAttribute(
                     "aria-label",
@@ -100,4 +107,56 @@ function createTheatre(playerNumber) {
 
     return theatre;
 }
+
+// Find available seats based on the dice roll
+
+function showAvailableSeats() {
+    const possiblePositions = [
+        { row: diceRoll[0], seat: diceRoll[1] },
+        { row: diceRoll[1], seat: diceRoll[0] }
+    ];
+
+    document.querySelectorAll(".seat").forEach(seat => {
+        seat.classList.remove("available");
+
+        const row = Number(seat.dataset.row);
+        const seatNumber = Number(seat.dataset.seat);
+        const player = Number(seat.dataset.player);
+
+        const isCurrentPlayer = player === currentPlayer;
+
+        const isPossiblePosition = possiblePositions.some(position =>
+            position.row === row && position.seat === seatNumber
+        );
+
+        if (isCurrentPlayer && isPossiblePosition) {
+            seat.classList.add("available");
+        }
+    });
+}
+// Roll the dice
+
+const rollButton =
+document.querySelector(".roll-button");
+
+const dieOne =
+document.querySelector("#die-one");
+
+const dieTwo =
+document.querySelector("#die-two");
+
+rollButton.addEventListener("click", () => {
+    const firstRoll =
+        Math.floor(Math.random() * 6) + 1;
+
+    const secondRoll =
+        Math.floor(Math.random() * 6) + 1;
+
+    diceRoll = [firstRoll, secondRoll];
+
+    dieOne.textContent = firstRoll;
+    dieTwo.textContent = secondRoll;
+
+    showAvailableSeats();
+});
 
