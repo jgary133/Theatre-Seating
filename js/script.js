@@ -99,6 +99,15 @@ function createTheatre(playerNumber) {
                     `Row ${row}, seat ${seat}`
                 );
 
+                seatButton.addEventListener("click", () => {
+                    if
+                (!seatButton.classList.contains("available"))
+                {
+                    return;
+                    }
+                occupySeat(seatButton);
+                })
+
                 seatsGrid.appendChild(seatButton);
         }
     }
@@ -106,6 +115,47 @@ function createTheatre(playerNumber) {
     theatre.appendChild(seatsGrid);
 
     return theatre;
+}
+
+// Occupy the selected seat
+
+function occupySeat(seat) {
+    seat.classList.remove("available");
+    seat.classList.add("occupied");
+    seat.classList.add(`player-${currentPlayer}`);
+    seat.disabled = true;
+
+    const theatre = seat.closest(".theatre-card");
+    const seatCounter = theatre.querySelector(".theatre-header p");
+
+    const occupiedSeats =
+        theatre.querySelectorAll(".seat.occupied").length;
+
+    seatCounter.textContent = `${occupiedSeats} / 36 seats`;
+
+    document.querySelectorAll(".seat").forEach(seat => {
+        seat.classList.remove("available");
+    });
+
+    nextPlayer();
+}
+
+//Switch to the next player
+
+function nextPlayer() {
+    currentPlayer++;
+
+    if (currentPlayer > selectedPlayerCount)
+    {
+        currentPlayer = 1;
+    }
+    const currentPlayerDisplay =
+        document.querySelector("#current-player");
+
+    currentPlayerDisplay.textContent =
+    `Player ${currentPlayer}`;
+
+    rollButton.disabled = false;
 }
 
 // Find available seats based on the dice roll
@@ -156,6 +206,8 @@ rollButton.addEventListener("click", () => {
 
     dieOne.textContent = firstRoll;
     dieTwo.textContent = secondRoll;
+
+    rollButton.disabled = true;
 
     showAvailableSeats();
 });

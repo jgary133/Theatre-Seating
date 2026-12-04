@@ -202,7 +202,7 @@ body {
     padding:13px 24px;
     border:none;
     border-radius:8px;
-    bakcground-color:darkslategray;
+    background-color:darkslategray;
     color:#FFFFFF;
     font-size:14px;
     font-weight:600;
@@ -212,4 +212,21 @@ body {
     background-color:#B8D9CC;
     border:2px solid #269B79;
     cursor:pointer;
+}
+.seat.occupied {
+    cursor:default;
+    border:none;
+}
+
+.seat.occupied.player-1 {
+    background-color:cornflowerblue;
+}
+.seat.occupied.player-2 {
+    background-color:orange;
+}
+.seat.occupied.player-3 {
+    background-color:#269B79;
+}
+.seat.occupied.player-4 {
+    background-color:darkviolet;
 }
