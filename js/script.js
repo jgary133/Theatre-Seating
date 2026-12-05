@@ -125,6 +125,8 @@ function occupySeat(seat) {
     seat.classList.add(`player-${currentPlayer}`);
     seat.disabled = true;
 
+    document.querySelector("#turn-message").hidden = true;
+
     const theatre = seat.closest(".theatre-card");
     const seatCounter = theatre.querySelector(".theatre-header p");
 
@@ -132,6 +134,11 @@ function occupySeat(seat) {
         theatre.querySelectorAll(".seat.occupied").length;
 
     seatCounter.textContent = `${occupiedSeats} / 36 seats`;
+
+    if (occupiedSeats === 36) {
+        endGame(currentPlayer);
+        return;
+    }
 
     document.querySelectorAll(".seat").forEach(seat => {
         seat.classList.remove("available");
@@ -179,11 +186,52 @@ function showAvailableSeats() {
             position.row === row && position.seat === seatNumber
         );
 
-        if (isCurrentPlayer && isPossiblePosition) {
+        const isOccupied =
+        seat.classList.contains("occupied");
+
+        if (isCurrentPlayer && isPossiblePosition && !isOccupied) {
             seat.classList.add("available");
         }
     });
+
+        const availableSeats =
+
+        document.querySelectorAll(".seat.available");
+
+            if(availableSeats.length === 0) {
+                const skippedPlayer = currentPlayer;
+                nextPlayer();
+                const turnMessage =
+                document.querySelector("#turn-message");
+                turnMessage.textContent =
+                `Player ${skippedPlayer} cannot place
+                a seat. Player ${currentPlayer}'s turn.`;
+                turnMessage.hidden = false;
+            }
 }
+
+// End the game
+
+function endGame(winner) {
+    rollButton.disabled = true;
+
+    document.querySelectorAll(".seat").forEach(seat => {
+        seat.disabled = true;
+        seat.classList.remove("available");
+    });
+
+    const turnMessage =
+        document.querySelector("#turn-message");
+
+    turnMessage.classList.add("winner-message");
+
+    turnMessage.textContent =
+        `🎉 Congratulations, Player ${winner}! 🎉 You won the game!`;
+
+    turnMessage.hidden = false;
+}
+
+
 // Roll the dice
 
 const rollButton =

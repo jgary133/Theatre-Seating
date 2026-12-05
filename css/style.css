@@ -230,3 +230,31 @@ body {
 .seat.occupied.player-4 {
     background-color:darkviolet;
 }
+#turn-message[hidden] {
+    display:none !important;
+}
+#turn-message.winner-message {
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    width:100%;
+    min-height:100vh;
+    padding:30px;
+    background:linear-gradient(
+        135deg,
+        #3979DB,
+        #8966C4,
+        #E68A53,
+    );
+    color:#1724BD;
+    font-size:clamp(28px, 5vw, 56px);
+    font-weight:800;
+    text-align:center;
+    line-height:1.5;
+    border-radius:0;
+    box-shadow:none;
+}
