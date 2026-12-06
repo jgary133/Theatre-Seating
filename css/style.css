@@ -167,7 +167,7 @@ body {
     margin-top:32px;
     padding:24px;
     background-color:#FFFFFF;
-    border:1px solif #E8ECF1;
+    border:1px solid #E8ECF1;
     border-radius:16px;
     box-shadow:0 4px 16px rgba(32, 36, 43, 0.04);
 }
@@ -248,7 +248,7 @@ body {
         135deg,
         #3979DB,
         #8966C4,
-        #E68A53,
+        #E68A53
     );
     color:#1724BD;
     font-size:clamp(28px, 5vw, 56px);
@@ -257,4 +257,20 @@ body {
     line-height:1.5;
     border-radius:0;
     box-shadow:none;
+}
+.restart-button {
+    margin-top:30px;
+    padding:16px 36px;
+    border:none;
+    border-radius:10px;
+    background-color:darkslategray;
+    color:#FFFFFF;
+    font-size:17px;
+    font-weight:700;
+    cursor:pointer;
+    transition:background-color 0.2s, transform 0.2s;
+}
+.restart-button:hover {
+    background-color:#263F3F;
+    transform:translateY(-2px);
 }

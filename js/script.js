@@ -228,7 +228,36 @@ function endGame(winner) {
     turnMessage.textContent =
         `🎉 Congratulations, Player ${winner}! 🎉 You won the game!`;
 
+    const restartButton =
+    document.createElement("button");
+    restartButton.textContent = "Play Again";
+    restartButton.classList.add("restart-button");
+    restartButton.addEventListener("click", restartGame);
+    turnMessage.appendChild(restartButton);
     turnMessage.hidden = false;
+}
+
+//Restart the game
+
+function restartGame() {
+    currentPlayer = 1;
+    diceRoll = [];
+    const theatresContainer =
+    document.querySelector(".theatres-container");
+    theatresContainer.innerHTML = "";
+    for (let i = 1; i <= selectedPlayerCount; i++) {
+        const theatre = createTheatre(i);
+        theatresContainer.appendChild(theatre);
+    }
+    document.querySelector("#current-player").textContent = "Player 1";
+    dieOne.textContent = "?";
+    dieTwo.textContent = "?";
+    const turnMessage =
+    document.querySelector("#turn-message");
+    turnMessage.hidden = true;
+    turnMessage.classList.remove("winner-message");
+    turnMessage.textContent = "";
+    rollButton.disabled = false;
 }
 
 
